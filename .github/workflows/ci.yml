@@ -1,0 +1,30 @@
+name: dbt checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dbt
+        run: pip install "dbt-core==1.12.*" "dbt-duckdb==1.12.*" "duckdb==2.0.*"
+
+      - name: Load the CSV files
+        run: python ci/load_raw.py
+
+      - name: Build and test
+        run: dbt build --profiles-dir ci

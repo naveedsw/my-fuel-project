@@ -1,0 +1,8 @@
+my_fuel:
+  target: ci
+  outputs:
+    ci:
+      type: duckdb
+      path: workspace.duckdb
+      schema: my_fuel_dbt
+      threads: 1
