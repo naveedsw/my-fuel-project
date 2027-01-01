@@ -1,0 +1,11 @@
+station_code,station_name,city,province
+ST01,Canal Road,Lahore,Punjab
+ST02,Ring Road,Lahore,Punjab
+ST03,Multan Road,Lahore,Punjab
+ST04,GT Road,Gujranwala,Punjab
+ST05,Susan Road,Faisalabad,Punjab
+ST06,Bypass,Multan,Punjab
+ST07,Expressway,Islamabad,Islamabad
+ST08,Shahrah,Karachi,Sindh
+ST09,Highway,Hyderabad,Sindh
+ST10,Main Road,Peshawar,KPK

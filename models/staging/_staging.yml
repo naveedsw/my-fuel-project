@@ -1,0 +1,14 @@
+models:
+  - name: stg_sales
+    description: Daily sales with clean codes and product names, and no duplicates.
+    columns:
+      - name: sale_date
+        data_tests: [not_null]
+      - name: product
+        description: Empty if the raw name is not recognised, so the test fails.
+        data_tests: [not_null]
+  - name: stg_targets
+    description: Target litres for each month, station and product.
+    columns:
+      - name: target_litres
+        data_tests: [not_null]

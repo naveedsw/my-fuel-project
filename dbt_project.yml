@@ -1,0 +1,11 @@
+name: "my_fuel"
+version: "1.0.0"
+profile: "my_fuel"
+models:
+  my_fuel:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

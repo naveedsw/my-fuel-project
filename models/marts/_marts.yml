@@ -1,0 +1,36 @@
+models:
+  - name: fct_daily_sales
+    description: Daily sales and stock differences. One row per day, station and product.
+    columns:
+      - name: sale_key
+        data_tests: [unique, not_null]
+      - name: station_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_station')
+                field: station_code
+      - name: product
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Petrol", "Diesel", "Hi-Octane"]
+  - name: fct_targets
+    description: Target litres. One row per month, station and product.
+  - name: dim_station
+    description: One row per station.
+    columns:
+      - name: station_code
+        data_tests: [unique, not_null]
+  - name: dim_product
+    description: One row per product.
+    columns:
+      - name: product
+        data_tests: [unique, not_null]
+  - name: dim_date
+    description: One row per day from January 2025 to November 2026.
+    columns:
+      - name: full_date
+        data_tests: [unique, not_null]
+  - name: rpt_station_month
+    description: Monthly totals by station and product, for the hosted dashboard.

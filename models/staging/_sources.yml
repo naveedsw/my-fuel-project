@@ -1,0 +1,10 @@
+sources:
+  - name: my_fuel_raw
+    description: Simulated fuel station data, uploaded to Databricks as CSV files.
+    database: "{{ target.database }}"
+    schema: my_fuel_raw
+    tables:
+      - name: daily_sales
+      - name: stations
+      - name: products
+      - name: monthly_targets
